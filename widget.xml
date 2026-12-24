@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@drawable/glass" android:gravity="center_vertical"
+    android:paddingStart="20dp" android:paddingEnd="20dp">
+  <TextClock android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:format12Hour="h:mm" android:format24Hour="HH:mm"
+      android:textSize="42sp" android:textStyle="bold" android:textColor="#FFFFFF"/>
+  <TextClock android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+      android:layout_marginStart="14dp" android:format12Hour="EEEE\nd MMMM" android:format24Hour="EEEE\nd MMMM"
+      android:textSize="14sp" android:textColor="#FFFFFF"/>
+  <TextView android:id="@+id/weather" android:layout_width="wrap_content" android:layout_height="wrap_content"
+      android:text="Loading weather" android:gravity="end" android:textSize="18sp" android:textColor="#FFFFFF"/>
+</LinearLayout>
