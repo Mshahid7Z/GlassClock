@@ -2,7 +2,7 @@ package com.glass.clock
 
 import android.Manifest
 import android.app.Activity
-import android.app.AppWidgetManager
+import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
