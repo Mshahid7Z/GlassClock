@@ -30,15 +30,18 @@ class ClockWidget : AppWidgetProvider() {
                 )
                 views.setOnClickPendingIntent(R.id.root, refreshPendingIntent)
 
+                SearchActions.bind(context, views)
+
                 val location = DeviceLocation.refreshWeatherLocation(context)
                 views.setTextViewText(R.id.city, location.cityName)
-                views.setTextViewText(R.id.weather, try {
-                    weather(location.coordinates)
+                views.setTextViewText(R.id.place, "•  ${location.cityName}")
+                try {
+                    showWeather(views, location)
                 } catch (exception: IOException) {
-                    "Tap to retry"
+                    views.setTextViewText(R.id.range, "Tap to retry")
                 } catch (exception: JSONException) {
-                    "Tap to retry"
-                })
+                    views.setTextViewText(R.id.range, "Tap to retry")
+                }
                 manager.updateAppWidget(ids, views)
             } finally {
                 pending.finish()
@@ -46,25 +49,26 @@ class ClockWidget : AppWidgetProvider() {
         }
     }
 
-    private fun weather(coordinates: WeatherCoordinates): String {
+    private fun showWeather(views: RemoteViews, location: WeatherLocation) {
+        val coordinates = location.coordinates
         val connection = URL(
             "https://api.open-meteo.com/v1/forecast?latitude=${coordinates.latitude}" +
-                "&longitude=${coordinates.longitude}&current=temperature_2m,weather_code"
+                "&longitude=${coordinates.longitude}&current=temperature_2m,weather_code,is_day" +
+                "&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1"
         ).openConnection().apply {
             connectTimeout = 3000
             readTimeout = 3000
         }
-        val now = JSONObject(connection.getInputStream().bufferedReader().use { it.readText() })
-            .getJSONObject("current")
-        val sky = when (now.getInt("weather_code")) {
-            0 -> "Clear"
-            1, 2 -> "Partly cloudy"
-            3 -> "Cloudy"
-            45, 48 -> "Fog"
-            in 51..67, in 80..82 -> "Rain"
-            in 71..77, 85, 86 -> "Snow"
-            else -> "Thunderstorm"
-        }
-        return "${now.getDouble("temperature_2m").roundToInt()}°C · $sky"
+        val json = JSONObject(connection.getInputStream().bufferedReader().use { it.readText() })
+        val now = json.getJSONObject("current")
+        val daily = json.getJSONObject("daily")
+        val high = daily.getJSONArray("temperature_2m_max").getDouble(0).roundToInt()
+        val low = daily.getJSONArray("temperature_2m_min").getDouble(0).roundToInt()
+        val condition = WeatherCondition.fromCode(now.getInt("weather_code"))
+
+        views.setTextViewText(R.id.weather, "${now.getDouble("temperature_2m").roundToInt()}°")
+        views.setImageViewResource(R.id.icon, condition.icon(now.getInt("is_day") == 1))
+        views.setTextViewText(R.id.city, "${location.cityName} • ${condition.label}")
+        views.setTextViewText(R.id.range, "H $high°  L $low°")
     }
 }
