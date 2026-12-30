@@ -1,4 +1,5 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
-    android:initialLayout="@layout/widget" android:minWidth="320dp" android:minHeight="50dp"
-    android:targetCellWidth="5" android:targetCellHeight="1"
+    android:initialLayout="@layout/widget" android:minWidth="320dp" android:minHeight="160dp" android:minResizeWidth="300dp" android:minResizeHeight="150dp"
+    android:previewLayout="@layout/widget"
+    android:targetCellWidth="5" android:targetCellHeight="2"
     android:resizeMode="horizontal|vertical" android:updatePeriodMillis="1800000"/>
