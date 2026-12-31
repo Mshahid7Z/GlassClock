@@ -79,10 +79,7 @@
             android:layout_height="match_parent"
             android:layout_weight="2"
             android:orientation="vertical"
-            android:gravity="end|center_vertical"
-            android:background="@drawable/weather_glass"
-            android:paddingTop="8dp"
-            android:paddingBottom="8dp">
+            android:gravity="end|center_vertical">
 
             <LinearLayout
                 android:layout_width="wrap_content"
